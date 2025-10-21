@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seerat e Mustafa ﷺ Quiz Competition Result</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #001f3f, #000);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ====== TITLE ====== */
+    h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #c3ff00;
+      text-shadow: 0 0 20px #ffd700, 0 0 40px #ffcc00;
+      animation: glow 2s ease-in-out infinite alternate, fadeInDown 1s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ffd700, 0 0 20px #ffcc00; }
+      to { text-shadow: 0 0 30px #fff, 0 0 60px #ffd700; }
+    }
+
+    @keyframes fadeInDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ====== BUTTON STYLES ====== */
+    .button-container {
+      display: flex;
+      gap: 30px;
+      z-index: 5;
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .btn {
+      position: relative;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      color: #fff;
+      background: linear-gradient(45deg, #00bcd4, #009688);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00e5ff, 0 0 40px #00e5ff;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: skewX(-45deg);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 200%;
+    }
+
+    /* ====== RESULT TABLE ====== */
+    #result {
+      margin-top: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+      text-align: center;
+      z-index: 10;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 20px #00e5ff66;
+    }
+
+    th, td {
+      padding: 12px 20px;
+      border-bottom: 1px solid #00e5ff55;
+    }
+
+    th {
+      background: #009688;
+      color: #fff;
+    }
+
+    td {
+      color: #ffd700;
+    }
+
+    /* ====== DECORATIVE FLYING PARTICLES ====== */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fly 8s linear infinite;
+    }
+
+    @keyframes fly {
+      from {
+        transform: translateY(100vh) translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100vh) translateX(200px);
+        opacity: 0;
+      }
+    }
+
+    /* ====== MOSQUE SILHOUETTE ====== */
+    .mosque {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 200px;
+      background: url('C:\Users\FURKHANUDDIN\Desktop\ssss.jpg') no-repeat center bottom;
+      background-size: contain;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+ /* ===== FOOTER ===== */
+    footer {
+      
+      position: absolute;
+      bottom: 10px;
+      text-align: center;
+      color: #00ffffcc;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌙 SEERAT E MUSTAFA ﷺ QUIZ COMPETITION RESULT 🌙</h1>
+
+  <div class="button-container">
+    <button class="btn" onclick="showResult('W')">Group W</button>
+    <button class="btn" onclick="showResult('B')">Group B</button>
+    <button class="btn" onclick="showResult('G')">Group G</button>
+  </div>
+
+  <div id="result"></div>
+  <div class="mosque"></div>
+
+  <script>
+    // ====== CREATE FLYING DECORATIONS ======
+    function createParticle() {
+      const particle = document.createElement("div");
+      particle.classList.add("particle");
+      document.body.appendChild(particle);
+
+      const size = Math.random() * 4 + 2 + "px";
+      particle.style.width = size;
+      particle.style.height = size;
+      particle.style.left = Math.random() * window.innerWidth + "px";
+      particle.style.animationDuration = 5 + Math.random() * 5 + "s";
+      particle.style.background = ["#ffd700", "#fff", "#00e5ff"][Math.floor(Math.random() * 3)];
+
+      setTimeout(() => {
+        particle.remove();
+      }, 10000);
+    }
+    setInterval(createParticle, 150);
+
+    // ====== SHOW RESULTS ======
+    function showResult(group) {
+      const result = document.getElementById("result");
+      let tableHTML = "";
+
+      if (group === "W") {
+        tableHTML = `
+          <h2>🏆 Winner's Results List 🏆</h2>
+          <table>
+            <tr><th>Name</th><th>Score</th><th>Position</th></tr>
+            <tr><td>AYESHA FATIMA </td><td>93</td><td>🥇1st</td></tr>
+            <tr><td>ANEEQA AKTHAR</td><td>84</td><td>🥈2nd</td></tr>
+            <tr><td>MD MUHIB HASSAN</td><td>82</td><td>🥉3rd</td></tr>
+          </table>`;
+      } else if (group === "B") 
+      {
+        tableHTML = `
+          <h2>🏆Boy's Group Results🏆</h2>
+          <table>
+            <tr><th>Name</th><th>Father Name</th><th>Score</th></tr>
+            <tr><td>ABDUL MANNAN</td><td>MD ALEEM PASHA</td><td>49</td></tr>
+            <tr><td>HADI</td><td>ABDUL HAMEEED</td><td>32</td></tr>
+            <tr><td>MD ASWAQ</td><td>MD MAZHAR</td><td>77</td></tr>
+            <tr><td>MD KHALEEL</td><td>MD MAZHAR</td><td>66</td></tr>
+            <tr><td>MD SUFIYAN</td><td>MD ABDULLAH</td><td>65</td></tr>
+            <tr><td>MD BILAL</td><td>MD AKBAR</td><td>77</td></tr>
+            <tr><td>MD ZAMEER</td><td>MD KABEER</td><td>81</td></tr>
+            <tr><td>MD SOHEL</td><td>MD SAIF UDDIN</td><td>29</td></tr>
+            <tr><td>ABDUL RAHMAN</td><td>ABDUL RAHEEM</td><td>46</td></tr>
+            <tr><td>ADNAN</td><td>MD AQEEL</td><td>AB</td></tr>
+            <tr><td>ZAKARIA </td><td>MD HASSAM</td><td>24</td></tr>
+            <tr><td>JAMAL UR RAHMAN</td><td>ATA UR RAHMAN</td><td>73</td></tr>
+            <tr><td>MD SOHEL</td><td>MD SAJID</td><td>44</td></tr>
+            <tr><td>MD FARHAN</td><td>MD FASI UDDIN</td><td>36</td></tr>
+            <tr><td>MD SAIF UDDIN</td><td>MD NOOR UDDIN</td><td>76</td></tr>
+            <tr><td>MD FARHAN</td><td>ABDUL RAHMAN</td><td>79</td></tr>
+            <tr><td>ABDUL HADI</td><td>ABDUL KAREEM</td><td>71</td></tr>
+            <tr><td>MD MUHIB HASSAN</td><td>MD MOIN UDDIN</td><td>82 1/2</td></tr>
+            <tr><td>MD UMER FARHAN</td><td>MD AZIZ</td><td>56</td></tr>
+            <tr><td>VIKHAR  </td><td>ABDUL GAFFAR</td><td>56</td></tr>
+            <tr><td>BASHEER UDDIN</td><td>MD SIRAJ</td><td>40</td></tr>
+            <tr><td>SHAIK REHAN</td><td>SHAIK </td><td>47</td></tr>
+            <tr><td>MD RIZWAN</td><td>MD WASI</td><td>44</td></tr>
+            <tr><td>KASIF</td><td>MD KABEER</td><td>26</td></tr>
+            <tr><td>MD JAWAD</td><td>MD IMTEYAZ</td><td>70</td></tr>
+            <tr><td>SHAIK SOHEL</td><td>AMEER</td><td>27</td></tr>
+            <tr><td>AWAIS</td><td>ADIL</td><td>54</td></tr>
+            <tr><td>SHANAWAZ</td><td>SHAQEEL</td><td>20</td></tr>
+            <tr><td>MD AKRAM</td><td>MD AFZAL HUSSAIN</td><td>71</td></tr>
+            <tr><td>MD SOHAILI</td><td>MD KHALEEL</td><td>AB</td></tr>
+            <tr><td>MD ARSALAN</td><td>MD AMJAD</td><td>50</td></tr>
+            <tr><td>MD IRFAN</td><td>MD KAREEM</td><td>AB</td></tr>
+            <tr><td>MD OWAIS ALI</td><td>LAYEEKH ALI</td><td>AB</td></tr>
+            <tr><td>MD SOHAIB</td><td>MD HANEEF</td><td>AB</td></tr>
+            <tr><td>MD AFZAL</td><td>MD AYYUB</td><td>AB</td></tr>
+            <tr><td>MD MOKHTAAR</td><td>MAQBOOL</td><td>34</td></tr>
+            <tr><td>MD MOHSIN</td><td>MAQBOOL</td><td>37</td></tr>
+            <tr><td>MD REHAN</td><td>MD JHONY</td><td>AB</td></tr>
+            <tr><td>MD REHAN</td><td>MD KHALEEL</td><td>AB</td></tr>
+            <tr><td>MD JAMEEL</td><td>MD KHASIM</td><td>36</td></tr>
+            <tr><td>MD AMMAAR</td><td>MD KABEER</td><td>35</td></tr>
+            <tr><td>ADNAN</td><td>MUQEEM</td><td>36</td></tr>
+            <tr><td>MAAZAIN</td><td>MD GULAM TAHESEEN</td><td>51</td></tr>
+          </table>`;
+      } else {
+        tableHTML = `
+          <h2>🏆Girl's Group Results🏆</h2>
+          <table>
+            <tr><th>NAME</th><th>FATHER NAME</th><th>SCORE</th></tr>
+<tr><td>ZAREEN FATIMA</td><td>MD MAZHAR</td><td>55</td></tr>
+<tr><td>MADIHA KAUSAR</td><td>ATEEQ UR RAHMAN</td><td>46</td></tr>
+<tr><td>MUSKAN BEGUM</td><td>MD SAIFUDDIN</td><td>65</td></tr>
+<tr><td>NAZMEEN BEGUM</td><td>MD FAREED</td><td>74</td></tr>
+<tr><td>NAFIYA MAHREEN</td><td>MD MUJAHED</td><td>51</td></tr>
+<tr><td>ZAKORA</td><td>MD FAREED</td><td>75 1/2</td></tr>
+<tr><td>SADIYA MAHREEN</td><td>MD AZAM</td><td>78</td></tr>
+<tr><td>SAHANA FIRDOUS</td><td>MD SADAQ</td><td>59</td></tr>
+<tr><td>SHAMEEM UNISSA</td><td>FAIZ UDDIN</td><td>81 1/2</td></tr>
+<tr><td>ISHRA MAHEEN</td><td>NAZEEM UDDIN</td><td>38</td></tr>
+<tr><td>AYESHA FATIMA</td><td>MD NASER</td><td>93</td></tr>
+<tr><td>ATOOFA HANI</td><td>MD MOIN</td><td>61</td></tr>
+<tr><td>SIFA BEGUM</td><td>MD AZIZ</td><td>45</td></tr>
+<tr><td>AFIYA BEGUM</td><td>MD WAKEEL</td><td>32</td></tr>
+<tr><td>ZAREEN FATIMA</td><td>ABDUL GAFFAR</td><td>28</td></tr>
+<tr><td>MUSKAN TABASSUM</td><td>SALAHUDDIN</td><td>79 1/2</td></tr>
+<tr><td>SUFIYA TARANNUM</td><td>MD GANI</td><td>64</td></tr>
+<tr><td>GAZZALA FARHEEN</td><td>GULAM MUSTAFA</td><td>68 1/2</td></tr>
+<tr><td>GOUSIYA PERVEEN</td><td>MD ANWAR</td><td>61</td></tr>
+<tr><td>HAFIZA PERVEEN</td><td>MD ANWAR</td><td>55</td></tr>
+<tr><td>ZAINAB</td><td>MD OSMAN</td><td>45</td></tr>
+<tr><td>ANEEQA</td><td>ABDUL SUBHAN</td><td>62</td></tr>
+<tr><td>FAIEZA FATIMA</td><td>FAYAZ UDDIN</td><td>78</td></tr>
+<tr><td>SAMREEN SULTANA</td><td>MD AKRAM</td><td>78</td></tr>
+<tr><td>HAJRA SULTANA</td><td>MD IBRAHIM</td><td>50</td></tr>
+<tr><td>SYEDA MISBHA</td><td>SALAHUDDIN SYED</td><td>AB</td></tr>
+<tr><td>AFIFA KOUSER</td><td>AZIZ UR RAHMAN</td><td>79 1/2</td></tr>
+<tr><td>TAHMINA</td><td>MD MOIZ</td><td>34</td></tr>
+<tr><td>AFREEN</td><td>MD SHANAWAZ</td><td>54</td></tr>
+<tr><td>ANEEQA</td><td>MD KABEER</td><td>84 1/2</td></tr>
+<tr><td>NOUREEN</td><td>MD ASGAR SHAREEF</td><td>71 1/2</td></tr>
+<tr><td>SHAZIYA</td><td>MD ASGAR SHAREEF</td><td>51</td></tr>
+<tr><td>MD ALMAS</td><td>MD IIYAS</td><td>31</td></tr>
+<tr><td>OQRAN</td><td>ABDUL MANNAN</td><td>37</td></tr>
+<tr><td>FARHA ANJUM</td><td>W/O   MD FAHEEM</td><td>60</td></tr>
+<tr><td>SABERA TASKEEN</td><td>KALEEM</td><td>64</td></tr>
+<tr><td>HALIMA</td><td>KALEEM</td><td>59</td></tr>
+<tr><td>MADIHA </td><td>ATEEQ </td><td>54</td></tr>
+<tr><td>SHIFA MAHEQ</td><td>M/ SAMREEN</td><td>48</td></tr>
+<tr><td>NABIYA SULTANA</td><td>ATEEQ</td><td>46</td></tr>
+<tr><td>FATIMA </td><td>M/ SAMREEN</td><td>49</td></tr>
+<tr><td>AFZAL UNISSA</td><td>ABDUL AZEEM</td><td>64</td></tr>
+<tr><td>MASEERA TAHREEN</td><td>ABDUL RAOUF</td><td>67</td></tr>
+<tr><td>NEHA TABASUM</td><td>ATA UR RAHRAM</td><td>45</td></tr>
+<tr><td>MEERAN</td><td>ALEEM PASHA</td><td>AB</td></tr>
+<tr><td>KAUSAR</td><td>MAAJID</td><td>52</td></tr>
+<tr><td>KHAIR UNIISSA</td><td>GULAM MURTUZA PASHA</td><td>49</td></tr>
+<tr><td>SARA ANJUM</td><td>MD JANGIR</td><td>64</td></tr>
+<tr><td>SUMMANIYA</td><td>MD MUJEEB</td><td>25</td></tr>
+<tr><td>AYESHA</td><td>SHAIK MOHAMMAD</td><td>55</td></tr>
+<tr><td>MUSKAN </td><td>SHAIK JANI</td><td>20</td></tr>
+<tr><td>KHANSA</td><td>MD FAYAZ</td><td>29</td></tr>
+<tr><td>HUMERA</td><td>MD NAWAZ</td><td>35</td></tr>
+<tr><td>NOOREN</td><td>SAFDAR</td><td>57</td></tr>
+<tr><td>SARA TARANNUM</td><td>MA JALEEL</td><td>54</td></tr>
+<tr><td>ASMA</td><td>SALEEM</td><td>34</td></tr>
+<tr><td>MADEEHA</td><td>AHMED</td><td>31</td></tr>
+<tr><td>FAKEHA</td><td>MD RAOOF</td><td>30</td></tr>
+<tr><td>ASRA</td><td>MA JALEEL</td><td>47</td></tr>
+<tr><td>ZIKRA</td><td>MA JALEEL</td><td>53</td></tr>
+<tr><td>SHABANA BEGUM</td><td>MD MAULANA</td><td>31</td></tr>
+<tr><td>TAMAANA NAAZ </td><td>SYED OMER</td><td>43</td></tr>
+<tr><td>TAHURA NAAZ</td><td>SYED OMER</td><td>40</td></tr>
+<tr><td>SAFURA KAUSAR</td><td>MD AHMED ALI</td><td>32</td></tr>
+<tr><td>KHUTIJA FATIMA</td><td>MD GHOUSE PASHA</td><td>36</td></tr>
+<tr><td>AZMATH FATIMA</td><td>MD AMJAD</td><td>35</td></tr>
+<tr><td>ARFAA</td><td>MD AMJAD</td><td>46</td></tr>
+<tr><td>NOORAIN</td><td>MD KHALEEL KHAN</td><td>82</td></tr>
+<tr><td>SULTANA</td><td>W/O MD SAIFULLA</td><td>51</td></tr>
+<tr><td>SOFIYA TARANUM</td><td>ABDUL GHANI</td><td>64</td></tr>
+<tr><td>NOORAIN  KHALEEL</td><td>KALEEL KHAN</td><td>46</td></tr>
+<tr><td>TASIF ARLAN</td><td>AMJAD</td><td>48</td></tr>
+          </table>`;
+      }
+
+      result.innerHTML = tableHTML;
+      result.style.opacity = "1";
+      result.style.transform = "translateY(0)";
+    }
+  </script>
+</body>
+</html>
